@@ -1,0 +1,270 @@
+/* Variables de color para mantener consistencia y cambiar el tema fácil */
+:root {
+  --fondo-principal: #0e0e10;
+  --fondo-tarjeta: #18181b;
+  --fondo-input: #26262c;
+  --borde: #323239;
+  --texto-principal: #efeff1;
+  --texto-secundario: #adadb8;
+  --color-primario: #9146ff; /* Violeta estilo Twitch */
+  --color-primario-hover: #772ce8;
+  --color-opcion-1: #387aff; /* Azul Twitch */
+  --color-opcion-2: #f5009b; /* Rosa Twitch */
+  --color-exito: #00f593;
+  --color-error: #ff4f4d;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background-color: var(--fondo-principal);
+  color: var(--texto-principal);
+  line-height: 1.5;
+  padding-bottom: 40px;
+}
+
+/* Clase utilitaria para ocultar pantallas */
+.oculto {
+  display: none !important;
+}
+
+/* Contenedores */
+.contenedor-centrado {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 16px;
+}
+
+.contenedor-principal {
+  max-width: 600px; /* Ancho ideal tipo app móvil */
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Tarjetas */
+.tarjeta {
+  background-color: var(--fondo-tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 18px;
+  width: 100%;
+  max-width: 600px;
+}
+
+.borde-admin {
+  border-color: var(--color-primario);
+}
+
+h1 { font-size: 1.5rem; margin-bottom: 4px; }
+h2 { font-size: 1.15rem; margin-bottom: 12px; color: var(--texto-principal); }
+.subtitulo { color: var(--texto-secundario); font-size: 0.9rem; margin-bottom: 18px; }
+
+/* Barra superior fija */
+.barra-superior {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--fondo-tarjeta);
+  border-bottom: 1px solid var(--borde);
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.badge-usuario {
+  font-size: 0.85rem;
+  color: var(--texto-secundario);
+}
+
+.saldo-contenedor {
+  font-size: 1.2rem;
+  color: var(--color-exito);
+}
+
+/* Inputs y Formularios */
+.grupo-input {
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-size: 0.85rem;
+  color: var(--texto-secundario);
+}
+
+input, select {
+  background-color: var(--fondo-input);
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  color: var(--texto-principal);
+  padding: 10px 12px;
+  font-size: 1rem;
+  width: 100%;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--color-primario);
+}
+
+.fila-dos-columnas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* Botones */
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 10px 16px;
+  transition: background-color 0.15s;
+}
+
+.btn-primario {
+  background-color: var(--color-primario);
+  color: white;
+  width: 100%;
+}
+
+.btn-primario:hover {
+  background-color: var(--color-primario-hover);
+}
+
+.btn-secundario {
+  background-color: var(--fondo-input);
+  color: var(--texto-principal);
+  border: 1px solid var(--borde);
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+
+.texto-error {
+  color: var(--color-error);
+  font-size: 0.85rem;
+  margin-top: 10px;
+  text-align: center;
+}
+
+/* Configuración avanzada Admin */
+.config-avanzada {
+  background-color: var(--fondo-input);
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 14px;
+  font-size: 0.9rem;
+}
+
+.config-avanzada summary {
+  cursor: pointer;
+  color: var(--texto-secundario);
+  font-weight: 600;
+}
+
+.contenido-avanzado {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--borde);
+}
+
+.lista-checkbox {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.item-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--texto-principal);
+}
+
+.item-checkbox input {
+  width: auto;
+}
+
+/* Estilos para las tarjetas de apuestas (que dibujará JS) */
+.tarjeta-evento {
+  background-color: var(--fondo-tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.barra-porcentaje {
+  display: flex;
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+  background-color: var(--fondo-input);
+  margin: 12px 0;
+}
+
+.progreso-1 { background-color: var(--color-opcion-1); transition: width 0.3s; }
+.progreso-2 { background-color: var(--color-opcion-2); transition: width 0.3s; }
+
+/* Tabla de posiciones */
+.tabla-posiciones {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla-posiciones th, .tabla-posiciones td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--borde);
+  text-align: left;
+}
+
+.tabla-posiciones th {
+  color: var(--texto-secundario);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.texto-derecha {
+  text-align: right !important;
+}
+
+.tabs-login {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 18px;
+  background-color: var(--fondo-input);
+  padding: 4px;
+  border-radius: 8px;
+}
+
+.tab-btn {
+  background-color: transparent;
+  color: var(--texto-secundario);
+  padding: 8px;
+  font-size: 0.9rem;
+}
+
+.tab-btn.activo {
+  background-color: var(--color-primario);
+  color: white;
+}

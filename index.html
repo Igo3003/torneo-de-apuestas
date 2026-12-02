@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Torneo de Apuestas</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Librería de Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  
+</head>
+<body>
+
+<!-- ==========================================
+       1. PANTALLA DE LOGIN Y REGISTRO
+       ========================================== -->
+  <section id="vista-login" class="contenedor-centrado">
+    <div class="tarjeta">
+      <h1>🏆 Torneo de Amigos</h1>
+      <p class="subtitulo">Tus puntos se guardan automáticamente en la nube</p>
+
+      <!-- Pestañas para alternar entre Entrar y Registrarse -->
+      <div class="tabs-login">
+        <button id="tab-entrar" class="tab-btn activo" type="button">Ya tengo usuario</button>
+        <button id="tab-registrar" class="tab-btn" type="button">Crear usuario</button>
+      </div>
+
+      <!-- FORMULARIO A: INGRESAR (Para volver a entrar si se desconectan) -->
+      <div id="form-entrar">
+        <div class="grupo-input">
+          <label for="select-usuario">Elegí tu usuario</label>
+          <select id="select-usuario">
+            <option value="">Cargando jugadores...</option>
+          </select>
+        </div>
+
+        <div class="grupo-input">
+          <label for="input-pin">Tu PIN (4 dígitos)</label>
+          <input type="password" id="input-pin" maxlength="4" inputmode="numeric" placeholder="****">
+        </div>
+
+        <button id="btn-login" class="btn-primario">Entrar a la sala</button>
+      </div>
+
+      <!-- FORMULARIO B: CREAR USUARIO NUEVO (Oculto por defecto) -->
+      <div id="form-registrar" class="oculto">
+        <div class="grupo-input">
+          <label for="reg-nombre">Tu nombre o apodo</label>
+          <input type="text" id="reg-nombre" maxlength="20" placeholder="Ej: Nacho">
+        </div>
+
+        <div class="grupo-input">
+          <label for="reg-pin">Elegí un PIN de 4 números (para volver a entrar)</label>
+          <input type="password" id="reg-pin" maxlength="4" inputmode="numeric" placeholder="Ej: 1234">
+        </div>
+
+        <div class="grupo-input">
+          <label for="reg-codigo-sala">Código de la sala</label>
+          <input type="text" id="reg-codigo-sala" placeholder="Pedíselo al organizador">
+        </div>
+
+        <button id="btn-registrar" class="btn-primario">Crear cuenta y entrar</button>
+      </div>
+
+      <p id="error-login" class="texto-error"></p>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       2. PANTALLA PRINCIPAL DE LA APLICACIÓN
+       ========================================== -->
+  <main id="vista-app" class="oculto">
+    
+    <!-- Barra superior fija con el saldo del usuario -->
+    <header class="barra-superior">
+      <div>
+        <span id="nombre-usuario-actual" class="badge-usuario">Jugador</span>
+        <div class="saldo-contenedor">
+          💰 <strong id="puntos-usuario-actual">0</strong> pts
+        </div>
+      </div>
+      <button id="btn-logout" class="btn-secundario">Salir</button>
+    </header>
+
+    <div class="contenedor-principal">
+
+      <!-- ==========================================
+           3. PANEL DE ADMINISTRADOR (Solo visible si es_admin = true)
+           ========================================== -->
+      <section id="panel-admin" class="tarjeta borde-admin oculto">
+        <h2>⚙️ Panel de Administrador</h2>
+        
+        <div class="grupo-input">
+          <label>Título del nuevo juego / partido</label>
+          <input type="text" id="nuevo-titulo" placeholder="Ej: Final FIFA - Juan vs Pedro">
+        </div>
+
+        <div class="fila-dos-columnas">
+          <div class="grupo-input">
+            <label>Opción 1</label>
+            <input type="text" id="nueva-opcion-1" placeholder="Ej: Gana Juan">
+          </div>
+          <div class="grupo-input">
+            <label>Opción 2</label>
+            <input type="text" id="nueva-opcion-2" placeholder="Ej: Gana Pedro">
+          </div>
+        </div>
+
+        <!-- Configuración avanzada desplegable nativa de HTML (<details>) -->
+        <details class="config-avanzada">
+          <summary>Configuración avanzada (Premio a competidores)</summary>
+          <div class="contenido-avanzado">
+            <div class="grupo-input">
+              <label>Puntos extra para cada integrante del equipo ganador (0 = desactivado)</label>
+              <input type="number" id="nuevo-premio" value="0" min="0" step="50">
+            </div>
+
+            <div class="fila-dos-columnas">
+              <div>
+                <label class="label-chico">Integrantes Opción 1:</label>
+                <div id="checklist-opcion-1" class="lista-checkbox"></div>
+              </div>
+              <div>
+                <label class="label-chico">Integrantes Opción 2:</label>
+                <div id="checklist-opcion-2" class="lista-checkbox"></div>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <button id="btn-crear-evento" class="btn-primario">Lanzar Apuesta</button>
+      </section>
+
+      <!-- SECCIÓN DE EVENTOS / APUESTAS ACTIVAS -->
+      <section>
+        <h2>🎲 Juegos y Apuestas</h2>
+        <!-- JavaScript va a dibujar acá adentro cada tarjeta de juego -->
+        <div id="lista-eventos"></div>
+      </section>
+
+      <!-- SECCIÓN DE TABLA DE POSICIONES -->
+      <section class="tarjeta">
+        <h2>📊 Tabla de Posiciones</h2>
+        <table class="tabla-posiciones">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Jugador</th>
+              <th class="texto-derecha">Puntos</th>
+            </tr>
+          </thead>
+          <!-- JavaScript va a rellenar estas filas -->
+          <tbody id="tabla-leaderboard"></tbody>
+        </table>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Conectamos nuestro archivo de lógica al final del body -->
+  <script src="app.js"></script>
+</body>
+</html>
