@@ -1,7 +1,7 @@
 //Conexión
 const SUPABASE_URL = 'https://ztzwsvzgsmyxhecoyrov.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp0endzdnpnc215eGhlY295cm92Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4MDI5MDMsImV4cCI6MjExMTM3ODkwM30.gEaqYSyumd4hIHX52xXZCwCuf1bf_cvnh_Qi0uxDN3k';
-const CODIGO_SALA = 'Igo'; 
+const CODIGO_SALA = 'IGO'; 
 
 // Inicializar cliente 
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -46,26 +46,30 @@ function configurarEventosUI() {
     document.getElementById('error-login').textContent = '';
   });
 
-  // Botón Entrar
+// Botón Entrar
   document.getElementById('btn-login').addEventListener('click', () => {
-    const idSeleccionado = parseInt(document.getElementById('select-usuario').value);
+    const nombreIngresado = document.getElementById('input-usuario-buscar').value.trim().toLowerCase();
     const pinIngresado = document.getElementById('input-pin').value.trim();
     const errorEl = document.getElementById('error-login');
 
-    if (!idSeleccionado) {
-      errorEl.textContent = 'Seleccioná tu usuario de la lista.';
+    if (!nombreIngresado) {
+      errorEl.textContent = 'Escribí o elegí tu usuario de la lista.';
       return;
     }
 
-    const usuario = listaUsuarios.find(u => u.id === idSeleccionado);
-    if (!usuario || usuario.pin !== pinIngresado) {
+    const usuario = listaUsuarios.find(u => u.nombre.toLowerCase() === nombreIngresado);
+    if (!usuario) {
+      errorEl.textContent = 'Usuario no encontrado.';
+      return;
+    }
+
+    if (usuario.pin !== pinIngresado) {
       errorEl.textContent = 'PIN incorrecto.';
       return;
     }
 
     iniciarSesionExitoso(usuario);
   });
-
   // Botón Crear Cuenta Nueva
   document.getElementById('btn-registrar').addEventListener('click', async () => {
     const nombre = document.getElementById('reg-nombre').value.trim();
@@ -141,17 +145,16 @@ async function cargarUsuarios() {
 
   listaUsuarios = data;
 
-  // Rellenar el desplegable del Login
-  const select = document.getElementById('select-usuario');
-  select.innerHTML = '<option value="">-- Elegí tu nombre --</option>';
-  // Ordenamos alfabéticamente solo para el desplegable de login
+  // Rellenar el datalist del buscador en Login
+  const datalist = document.getElementById('lista-usuarios-opciones');
+  datalist.innerHTML = '';
+
   [...listaUsuarios]
     .sort((a, b) => a.nombre.localeCompare(b.nombre))
     .forEach(u => {
       const opt = document.createElement('option');
-      opt.value = u.id;
-      opt.textContent = u.nombre;
-      select.appendChild(opt);
+      opt.value = u.nombre;
+      datalist.appendChild(opt);
     });
 
   // Si ya estamos logueados, refrescar nuestro saldo actual

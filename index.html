@@ -28,10 +28,12 @@
       <!-- FORMULARIO A: INGRESAR (Para volver a entrar si se desconectan) -->
       <div id="form-entrar">
         <div class="grupo-input">
-          <label for="select-usuario">Elegí tu usuario</label>
-          <select id="select-usuario">
-            <option value="">Cargando jugadores...</option>
-          </select>
+            <label for="select-usuario">Elegí tu usuario</label>
+            <div class="grupo-input">
+                <label for="input-usuario-buscar">Elegí o buscá tu usuario</label>
+                <input type="text" id="input-usuario-buscar" list="lista-usuarios-opciones" placeholder="Escribí o elegí tu nombre..." autocomplete="off">
+                <datalist id="lista-usuarios-opciones"></datalist>
+            </div>
         </div>
 
         <div class="grupo-input">
